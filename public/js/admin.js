@@ -2661,6 +2661,10 @@ function renderLiveSelectionsList() {
               <i class="fa-solid fa-file-excel"></i>
               <span>Export Excel</span>
             </button>
+            <button onclick="openOfficialRosterExportModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm flex items-center gap-1.5 transition-all cursor-pointer" title="Export official RGMCET-CSE letterhead PDF/Word roster">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Official Roster (PDF / Doc)</span>
+            </button>
             <button onclick="downloadReportExcel('unselected')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-sm flex items-center gap-1.5 transition-all cursor-pointer" title="Download Excel sheet of students who have not selected faculty or incomplete selections">
               <i class="fa-solid fa-user-xmark"></i>
               <span>Export Pending Students</span>
@@ -2891,6 +2895,10 @@ async function loadAdminReports() {
               <i class="fa-solid fa-chalkboard-user"></i>
               <span>Export Faculty Allocations</span>
             </button>
+            <button onclick="openOfficialRosterExportModal()" class="py-2 px-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all cursor-pointer" title="Export official RGMCET-CSE letterhead PDF or Word roster">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Official Roster (PDF / Doc)</span>
+            </button>
             <button onclick="window.print()" class="py-2 px-3.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 transition-all">
               <i class="fa-solid fa-print"></i>
               <span>Print</span>
@@ -3074,6 +3082,95 @@ function downloadReportExcel(type) {
     showToast('Excel report download initiated.', 'success');
   }
 }
+
+async function openOfficialRosterExportModal() {
+  try {
+    if (!ADMIN_DATA.subjects || ADMIN_DATA.subjects.length === 0) {
+      const subRes = await api.get('/api/subjects');
+      if (subRes && subRes.subjects) ADMIN_DATA.subjects = subRes.subjects;
+    }
+    if (!ADMIN_DATA.faculty || ADMIN_DATA.faculty.length === 0) {
+      const facRes = await api.get('/api/faculty');
+      if (facRes && facRes.faculty) ADMIN_DATA.faculty = facRes.faculty;
+    }
+  } catch (e) {}
+
+  const subjects = ADMIN_DATA.subjects || [];
+  const facultyList = ADMIN_DATA.faculty || [];
+  const defaultYear = document.getElementById('report-excel-year')
+    ? document.getElementById('report-excel-year').value
+    : (ADMIN_DATA.liveYearFilter ? String(ADMIN_DATA.liveYearFilter) : 'ALL');
+  const defaultGroup = ADMIN_DATA.liveGroupFilter || 'ALL';
+
+  openModal({
+    title: 'Export Official RGMCET-CSE Student Roster',
+    maxWidth: 'max-w-lg',
+    body: `
+      <div class="space-y-4 text-xs">
+        <div class="p-3.5 bg-indigo-50 border border-indigo-200 rounded-xl text-indigo-950 leading-relaxed">
+          Generates faculty-wise student lists with the official <strong>RGMCET-CSE letterhead header, footer, Year &amp; Semester, Group, Subject Name, Faculty Name</strong>, and <strong>S. No / Roll No / Student Name</strong> table.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Academic Year</label>
+            <select id="roster-exp-year" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <option value="ALL" ${defaultYear === 'ALL' ? 'selected' : ''}>All Academic Years</option>
+              <option value="2" ${defaultYear === '2' ? 'selected' : ''}>2nd Year (II-II)</option>
+              <option value="3" ${defaultYear === '3' ? 'selected' : ''}>3rd Year (III-II)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Group</label>
+            <select id="roster-exp-group" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+              <option value="ALL" ${defaultGroup === 'ALL' ? 'selected' : ''}>All Groups</option>
+              <option value="Group 1" ${defaultGroup === 'Group 1' ? 'selected' : ''}>GROUP A</option>
+              <option value="Group 2" ${defaultGroup === 'Group 2' ? 'selected' : ''}>GROUP B</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Subject (Optional Filter)</label>
+          <select id="roster-exp-subject" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            <option value="ALL">All Subjects</option>
+            ${subjects.map(s => `<option value="${s.id}">${s.code} - ${s.name} (Y${s.academic_year})</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Faculty Member (Optional Filter)</label>
+          <select id="roster-exp-faculty" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
+            <option value="ALL">All Faculty Members</option>
+            ${facultyList.map(f => `<option value="${f.id}">${f.name} (${f.faculty_code})</option>`).join('')}
+          </select>
+        </div>
+        <div class="pt-2 flex flex-col sm:flex-row justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 text-slate-600 font-semibold hover:bg-slate-100 rounded-xl">Cancel</button>
+          <button type="button" onclick="triggerOfficialRosterExport('doc')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-file-word"></i>
+            <span>Download Word (.doc)</span>
+          </button>
+          <button type="button" onclick="triggerOfficialRosterExport('print')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-print"></i>
+            <span>Open Print / PDF</span>
+          </button>
+        </div>
+      </div>
+    `
+  });
+}
+
+function triggerOfficialRosterExport(format) {
+  const year = document.getElementById('roster-exp-year')?.value || 'ALL';
+  const group = document.getElementById('roster-exp-group')?.value || 'ALL';
+  const subjectId = document.getElementById('roster-exp-subject')?.value || 'ALL';
+  const facultyId = document.getElementById('roster-exp-faculty')?.value || 'ALL';
+
+  const url = `/api/reports/export-faculty-roster?academic_year=${encodeURIComponent(year)}&target_group=${encodeURIComponent(group)}&subject_id=${encodeURIComponent(subjectId)}&faculty_id=${encodeURIComponent(facultyId)}&format=${encodeURIComponent(format)}&token=${encodeURIComponent(STATE.token || '')}`;
+  window.open(url, '_blank');
+  closeModal();
+  showToast(format === 'doc' ? 'Downloading official Word (.doc) roster...' : 'Opening official print / PDF roster...', 'success');
+}
+window.openOfficialRosterExportModal = openOfficialRosterExportModal;
+window.triggerOfficialRosterExport = triggerOfficialRosterExport;
 
 // Clear / Reset selections handler
 function openClearSelectionsModal() {
