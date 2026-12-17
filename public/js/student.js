@@ -408,29 +408,29 @@ function renderStudentSubjects() {
               No faculty assigned to this subject for your section yet.
             </div>
           ` : subjectMappings.map(m => {
-            const isConfirmedForThis = hasSelection && confirmedSelection.mapping_id === m.id;
-            const isFull = (m.availability_status === 'FULL' || m.is_full) && !isConfirmedForThis;
-            const isFillingFast = m.availability_status === 'FILLING_FAST';
+      const isConfirmedForThis = hasSelection && confirmedSelection.mapping_id === m.id;
+      const isFull = (m.availability_status === 'FULL' || m.is_full) && !isConfirmedForThis;
+      const isFillingFast = m.availability_status === 'FILLING_FAST';
 
-            if (isFull && PENDING_SELECTIONS[subject.id] === m.id) {
-              delete PENDING_SELECTIONS[subject.id];
-            }
+      if (isFull && PENDING_SELECTIONS[subject.id] === m.id) {
+        delete PENDING_SELECTIONS[subject.id];
+      }
 
-            const isSelected = isConfirmedForThis || (PENDING_SELECTIONS[subject.id] === m.id);
+      const isSelected = isConfirmedForThis || (PENDING_SELECTIONS[subject.id] === m.id);
 
-            return `
+      return `
               <div 
                 onclick="${(isLiveActive && !hasSelection && !isFull) ? `setPendingSelection(${subject.id}, ${m.id})` : ''}"
                 class="flex items-start sm:items-center justify-between p-3 sm:p-4 rounded-xl border transition-all ${isSelected
-                  ? (hasSelection ? 'border-emerald-500 bg-emerald-50/60 ring-1 ring-emerald-400' : 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/25')
-                  : (isFull ? 'border-rose-200 bg-rose-50/40 opacity-75 cursor-not-allowed' : (isLiveActive ? 'border-slate-200 hover:border-indigo-400 hover:bg-slate-50 cursor-pointer shadow-sm hover:shadow' : 'border-slate-200 bg-slate-50/50 cursor-not-allowed opacity-80'))
-                }">
+          ? (hasSelection ? 'border-emerald-500 bg-emerald-50/60 ring-1 ring-emerald-400' : 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/25')
+          : (isFull ? 'border-rose-200 bg-rose-50/40 opacity-75 cursor-not-allowed' : (isLiveActive ? 'border-slate-200 hover:border-indigo-400 hover:bg-slate-50 cursor-pointer shadow-sm hover:shadow' : 'border-slate-200 bg-slate-50/50 cursor-not-allowed opacity-80'))
+        }">
                 
                 <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 flex-1 min-w-0">
                   <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all flex-shrink-0 mt-0.5 sm:mt-0 ${isSelected
-                    ? (hasSelection ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-indigo-600 bg-indigo-600 text-white')
-                    : (isFull ? 'border-rose-300 bg-rose-100 text-rose-500' : 'border-slate-400 bg-white hover:border-indigo-500')
-                  }">
+          ? (hasSelection ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-indigo-600 bg-indigo-600 text-white')
+          : (isFull ? 'border-rose-300 bg-rose-100 text-rose-500' : 'border-slate-400 bg-white hover:border-indigo-500')
+        }">
                     ${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : (isFull ? '<i class="fa-solid fa-xmark text-[10px]"></i>' : '')}
                   </div>
 
@@ -474,7 +474,7 @@ function renderStudentSubjects() {
                 </div>
               </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
 
         <!-- Action / Status Footer -->
@@ -495,8 +495,8 @@ function renderStudentSubjects() {
           ` : `
             <div class="text-xs ${PENDING_SELECTIONS[subject.id] ? 'text-indigo-700 font-bold' : 'text-slate-500'} flex items-center gap-1.5">
               ${PENDING_SELECTIONS[subject.id]
-                ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i><span>Faculty choice marked.</span>'
-                : '<i class="fa-regular fa-circle text-slate-400 mr-1"></i><span>Click an oval above to mark your preferred faculty.</span>'}
+        ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i><span>Faculty choice marked.</span>'
+        : '<i class="fa-regular fa-circle text-slate-400 mr-1"></i><span>Click an oval above to mark your preferred faculty.</span>'}
             </div>
           `)}
         </div>
@@ -568,8 +568,8 @@ function renderStudentSubjects() {
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
               ${oeSubList.map(s => {
-                const isSelected = s.id === currentSubId;
-                return `
+      const isSelected = s.id === currentSubId;
+      return `
                   <div onclick="selectInternalOESubject('${oeKey}', ${s.id})" class="p-3 rounded-xl border text-xs cursor-pointer transition-all ${isSelected ? 'border-indigo-600 bg-indigo-50/70 font-bold text-indigo-900 shadow-sm' : 'border-slate-200 bg-white hover:border-indigo-300 text-slate-700'}">
                     <div class="flex items-center justify-between">
                       <span class="truncate">${s.name}</span>
@@ -578,7 +578,7 @@ function renderStudentSubjects() {
                     <div class="mono-font text-[10px] text-slate-400 mt-0.5">${s.code}</div>
                   </div>
                 `;
-              }).join('')}
+    }).join('')}
             </div>
           </div>
 
@@ -594,21 +594,21 @@ function renderStudentSubjects() {
                   No faculty mapped to this subject for your section yet.
                 </div>
               ` : mappingsForThisGroup.map(m => {
-                const isFull = m.availability_status === 'FULL';
-                const isFillingFast = m.availability_status === 'FILLING_FAST';
-                const isSelected = pending.mappingId === m.id;
+      const isFull = m.availability_status === 'FULL';
+      const isFillingFast = m.availability_status === 'FILLING_FAST';
+      const isSelected = pending.mappingId === m.id;
 
-                let indicatorBg = 'bg-emerald-500';
-                let statusText = 'Available';
-                if (isFull) {
-                  indicatorBg = 'bg-rose-500';
-                  statusText = 'Faculty Capacity Reached';
-                } else if (isFillingFast) {
-                  indicatorBg = 'bg-amber-500 animate-pulse';
-                  statusText = 'Filling Fast';
-                }
+      let indicatorBg = 'bg-emerald-500';
+      let statusText = 'Available';
+      if (isFull) {
+        indicatorBg = 'bg-rose-500';
+        statusText = 'Faculty Capacity Reached';
+      } else if (isFillingFast) {
+        indicatorBg = 'bg-amber-500 animate-pulse';
+        statusText = 'Filling Fast';
+      }
 
-                return `
+      return `
                   <div onclick="${(isLiveActive && !isFull) ? `selectInternalOEMapping('${oeKey}', ${m.id})` : ''}" class="flex items-start sm:items-center justify-between p-3 sm:p-4 rounded-xl border transition-all ${isSelected ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/25' : (isFull ? 'border-rose-200 bg-rose-50/40 opacity-75 cursor-not-allowed' : (isLiveActive ? 'border-slate-200 hover:border-indigo-400 hover:bg-slate-50 cursor-pointer shadow-sm' : 'border-slate-200 bg-slate-50/50 cursor-not-allowed opacity-80'))}">
                     <div class="flex items-start sm:items-center gap-3 sm:gap-3.5 flex-1 min-w-0">
                       <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all flex-shrink-0 mt-0.5 sm:mt-0 ${isSelected ? 'border-indigo-600 bg-indigo-600 text-white' : (isFull ? 'border-rose-300 bg-rose-100 text-rose-500' : 'border-slate-400 bg-white hover:border-indigo-500')}">
@@ -636,7 +636,7 @@ function renderStudentSubjects() {
                     </div>
                   </div>
                 `;
-              }).join('')}
+    }).join('')}
             </div>
           </div>
 
@@ -649,9 +649,9 @@ function renderStudentSubjects() {
               </div>
             ` : `
               <div class="text-xs ${pending.mappingId ? 'text-indigo-700 font-bold' : 'text-slate-500'} flex items-center gap-1.5">
-                ${pending.mappingId 
-                  ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i><span>Elective choice marked.</span>'
-                  : '<i class="fa-regular fa-circle text-slate-400 mr-1"></i><span>Choose a subject and an available faculty above.</span>'}
+                ${pending.mappingId
+        ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i><span>Elective choice marked.</span>'
+        : '<i class="fa-regular fa-circle text-slate-400 mr-1"></i><span>Choose a subject and an available faculty above.</span>'}
               </div>
             `}
           </div>
@@ -661,11 +661,11 @@ function renderStudentSubjects() {
   }
 
   const oeCardsHtml = buildOECardHtml('OE1', 'Professional Elective – I', oe1Subjects, coreSubjects.length + 1) +
-                      buildOECardHtml('OE2', 'Professional Elective – II', oe2Subjects, coreSubjects.length + 2);
+    buildOECardHtml('OE2', 'Professional Elective – II', oe2Subjects, coreSubjects.length + 2);
 
   // Calculate combined progress
   const totalAllCourses = coreSubjects.length + (oe1Subjects.length > 0 ? 1 : 0) + (oe2Subjects.length > 0 ? 1 : 0);
-  const confirmedCoreCount = coreSubjects.filter(sub => 
+  const confirmedCoreCount = coreSubjects.filter(sub =>
     STUDENT_SELECTIONS.some(s => s.subject_id === sub.id && s.status === 'CONFIRMED')
   ).length;
   const confirmedOe1 = oe1Subjects.some(sub => STUDENT_SELECTIONS.some(s => s.subject_id === sub.id && s.status === 'CONFIRMED'));
@@ -696,11 +696,11 @@ function renderStudentSubjects() {
             </h4>
           </div>
           <p class="text-xs ${isAllFilled ? 'text-emerald-700 font-semibold' : 'text-slate-500'} mt-1">
-            ${allAlreadyConfirmed 
-              ? '🎉 All courses are locked and confirmed! You can view your confirmed choices or download your official slip.' 
-              : (isAllFilled 
-                ? '🎉 All faculties have been selected! You can now review and confirm your choices.' 
-                : `⚠️ Please select a faculty for all ${totalAllCourses} courses before confirming (${remaining} course${remaining > 1 ? 's' : ''} remaining). Partial submissions are disabled.`)}
+            ${allAlreadyConfirmed
+      ? '🎉 All courses are locked and confirmed! You can view your confirmed choices or download your official slip.'
+      : (isAllFilled
+        ? '🎉 All faculties have been selected! You can now review and confirm your choices.'
+        : `⚠️ Please select a faculty for all ${totalAllCourses} courses before confirming (${remaining} course${remaining > 1 ? 's' : ''} remaining). Partial submissions are disabled.`)}
           </p>
         </div>
 
@@ -746,7 +746,7 @@ function openBatchConfirmationModal() {
   const oe2Subjects = is3rdYear ? STUDENT_SUBJECTS.filter(s => s.elective_group === 'OE2' && s.status === 'ACTIVE') : [];
   const totalAllCourses = coreSubjects.length + (oe1Subjects.length > 0 ? 1 : 0) + (oe2Subjects.length > 0 ? 1 : 0);
 
-  const confirmedCoreCount = coreSubjects.filter(sub => 
+  const confirmedCoreCount = coreSubjects.filter(sub =>
     STUDENT_SELECTIONS.some(s => s.subject_id === sub.id && s.status === 'CONFIRMED')
   ).length;
   const confirmedOe1 = oe1Subjects.some(sub => STUDENT_SELECTIONS.some(s => s.subject_id === sub.id && s.status === 'CONFIRMED'));
@@ -915,7 +915,7 @@ async function executeBatchReservation() {
   const oe1Subjects = is3rdYear ? STUDENT_SUBJECTS.filter(s => s.elective_group === 'OE1' && s.status === 'ACTIVE') : [];
   const oe2Subjects = is3rdYear ? STUDENT_SUBJECTS.filter(s => s.elective_group === 'OE2' && s.status === 'ACTIVE') : [];
   const totalAllCourses = coreSubjects.length + (oe1Subjects.length > 0 ? 1 : 0) + (oe2Subjects.length > 0 ? 1 : 0);
-  const confirmedCoreCount = coreSubjects.filter(sub => 
+  const confirmedCoreCount = coreSubjects.filter(sub =>
     STUDENT_SELECTIONS.some(s => s.subject_id === sub.id && s.status === 'CONFIRMED')
   ).length;
   const totalConfirmed = confirmedCoreCount + (confirmedOe1 ? 1 : 0) + (confirmedOe2 ? 1 : 0);
@@ -1860,13 +1860,13 @@ function renderStudentOpenElectives() {
               ` : `
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                   ${subjects.map(sub => {
-                    const isSubSelected = pending.subjectId === sub.id;
-                    return `
+      const isSubSelected = pending.subjectId === sub.id;
+      return `
                       <div 
                         onclick="selectOESubject(${elective.id}, ${sub.id})"
-                        class="p-4 rounded-xl border transition-all cursor-pointer text-left flex flex-col justify-between ${isSubSelected 
-                          ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/25 shadow-sm' 
-                          : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/80'}">
+                        class="p-4 rounded-xl border transition-all cursor-pointer text-left flex flex-col justify-between ${isSubSelected
+          ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/25 shadow-sm'
+          : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50/80'}">
                         <div>
                           <div class="flex items-center justify-between gap-2">
                             <span class="mono-font text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${sub.subject_code || 'OE'}</span>
@@ -1882,7 +1882,7 @@ function renderStudentOpenElectives() {
                         </div>
                       </div>
                     `;
-                  }).join('')}
+    }).join('')}
                 </div>
               `}
             </div>
@@ -1907,22 +1907,22 @@ function renderStudentOpenElectives() {
                 ` : `
                   <div class="space-y-2.5">
                     ${assignedFaculties.map(fa => {
-                      const isFull = fa.availability_status === 'FULL' || fa.is_full;
-                      const isFillingFast = fa.availability_status === 'FILLING_FAST';
-                      const isFacSelected = pending.assignmentId === fa.assignment_id;
+      const isFull = fa.availability_status === 'FULL' || fa.is_full;
+      const isFillingFast = fa.availability_status === 'FILLING_FAST';
+      const isFacSelected = pending.assignmentId === fa.assignment_id;
 
-                      return `
+      return `
                         <div 
                           onclick="${!isFull ? `selectOEFaculty(${elective.id}, ${fa.assignment_id})` : ''}"
                           class="p-3 sm:p-3.5 rounded-xl border transition-all flex items-start sm:items-center justify-between gap-3 ${isFacSelected
-                            ? 'border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-500/25 cursor-pointer'
-                            : (isFull ? 'border-rose-200 bg-rose-50/40 opacity-70 cursor-not-allowed' : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 cursor-pointer shadow-sm')}">
+          ? 'border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-500/25 cursor-pointer'
+          : (isFull ? 'border-rose-200 bg-rose-50/40 opacity-70 cursor-not-allowed' : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 cursor-pointer shadow-sm')}">
                           
                           <div class="flex items-start sm:items-center gap-3 flex-1 min-w-0">
                             <!-- Radio Oval -->
                             <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all mt-0.5 sm:mt-0 ${isFacSelected
-                              ? 'border-indigo-600 bg-indigo-600 text-white'
-                              : (isFull ? 'border-rose-300 bg-rose-100 text-rose-500' : 'border-slate-400 bg-white hover:border-indigo-500')}">
+          ? 'border-indigo-600 bg-indigo-600 text-white'
+          : (isFull ? 'border-rose-300 bg-rose-100 text-rose-500' : 'border-slate-400 bg-white hover:border-indigo-500')}">
                               ${isFacSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : (isFull ? '<i class="fa-solid fa-xmark text-[10px]"></i>' : '')}
                             </div>
 
@@ -1961,7 +1961,7 @@ function renderStudentOpenElectives() {
                           </div>
                         </div>
                       `;
-                    }).join('')}
+    }).join('')}
                   </div>
                 `}
               </div>
@@ -1974,16 +1974,16 @@ function renderStudentOpenElectives() {
             <!-- Step 3: Confirm Button for this Elective -->
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
               <div class="text-xs text-slate-500">
-                ${pending.assignmentId 
-                  ? '<span class="text-indigo-700 font-bold"><i class="fa-solid fa-circle-check mr-1 text-emerald-600"></i> Faculty selected. Ready to confirm.</span>'
-                  : 'Complete both Step 1 and Step 2 to confirm this elective.'}
+                ${pending.assignmentId
+        ? '<span class="text-indigo-700 font-bold"><i class="fa-solid fa-circle-check mr-1 text-emerald-600"></i> Faculty selected. Ready to confirm.</span>'
+        : 'Complete both Step 1 and Step 2 to confirm this elective.'}
               </div>
               <button 
                 ${!pending.assignmentId ? 'disabled' : ''}
                 onclick="confirmOESelection(${elective.id})"
-                class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${pending.assignmentId 
-                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/25 cursor-pointer' 
-                  : 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'}">
+                class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${pending.assignmentId
+        ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/25 cursor-pointer'
+        : 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'}">
                 <i class="fa-solid fa-lock"></i>
                 <span>Confirm ${elective.name}</span>
               </button>
@@ -2016,9 +2016,9 @@ function renderStudentOpenElectives() {
           <button 
             ${!isAllReady ? 'disabled' : ''}
             onclick="confirmAllOESelectionsBatch()"
-            class="px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${isAllReady 
-              ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/30 cursor-pointer' 
-              : 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-300'}">
+            class="px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${isAllReady
+        ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/30 cursor-pointer'
+        : 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-300'}">
             <i class="fa-solid fa-check-double"></i>
             <span>Submit & Confirm Both Electives</span>
           </button>

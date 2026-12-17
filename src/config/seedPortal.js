@@ -59,10 +59,13 @@ function runAutoSeed(databaseInstance) {
       seedYear3Students(db);
     }
 
-    // 4b. Check 421 2nd Year Students (2025 Batch + Lateral Entry Group B)
+    // 4b. Check 422 2nd Year Students (2025 Batch + Lateral Entry + Re-admitted)
     const y2StudentCount = db.prepare("SELECT count(*) as count FROM students WHERE academic_year = 2").get().count;
-    if (y2StudentCount < 421) {
-      console.log(`[AutoSeed] Seeding 421 Year 2 students including Lateral Entry Group B (current: ${y2StudentCount})...`);
+    const hasReadmitted = db.prepare("SELECT id FROM students WHERE reg_no = '24091A0549' AND academic_year = 2").get();
+    const hasDropped = db.prepare("SELECT id FROM students WHERE reg_no = '25091A0565' AND academic_year = 2").get();
+    const hasCTinG2 = db.prepare("SELECT id FROM students WHERE reg_no = '25091A05CT' AND section = 'Group 2'").get();
+    if (y2StudentCount !== 422 || !hasReadmitted || hasDropped || !hasCTinG2) {
+      console.log(`[AutoSeed] Seeding updated 422 Year 2 students (current: ${y2StudentCount})...`);
       const { seedYear2Students } = require('../../scripts/seed_year2_students');
       seedYear2Students(db);
     }

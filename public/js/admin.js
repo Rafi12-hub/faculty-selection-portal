@@ -2434,13 +2434,13 @@ function renderLiveSelectionsList() {
     const g2Confirmed = g2Selections.filter(s => s.status === 'CONFIRMED').length;
 
     const g1RollText = curYear === 2
-      ? '25091A0501 to 25091A05CT (501 to 5CT)'
+      ? '25091A0501 to 25091A05CS (501 to 5CS, LE 501–522 & Readmitted)'
       : '24091A0501 to 24091A05DB (501 to 5DB & LE 501–525)';
-    const g1CohortText = curYear === 2 ? '190 Students' : '216 Students';
+    const g1CohortText = curYear === 2 ? '211 Students' : '216 Students';
     const g2RollText = curYear === 2
-      ? '25091A05CU to 25091A05JN (5CU to 5JN & LE 501–544)'
+      ? '25091A05CT to 25091A05JN (5CT to 5JN, LE 523–544 & Readmitted)'
       : '24091A05DC to 24091A05KN (5DC to 5KN & LE 526–549)';
-    const g2CohortText = curYear === 2 ? '231 Students' : '215 Students';
+    const g2CohortText = curYear === 2 ? '211 Students' : '215 Students';
 
     const activeFilter = ADMIN_DATA.liveGroupFilter || 'ALL';
     const displayedSelections = selections.filter(s => {
